@@ -15,14 +15,26 @@ let package = Package(
             name: "VidEngine",
             targets: ["VidEngine"]),
     ],
+    dependencies: [
+        .package(url: "https://github.com/schwa/MetalCompilerPlugin", branch: "main"),
+    ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
             name: "VidEngine",
+            // Prevent SwiftPM from compiling Metal files itself.
+            exclude: [
+                "Metal"
+            ],
             resources: [
-                .process("Metal/"),
                 .process("Resources/"),
+            ],
+            cSettings: [
+                .define("METAL_COMPILER_PLUGIN_DEBUG", .when(configuration: .debug))
+            ],
+            plugins: [
+                .plugin(name: "MetalCompilerPlugin", package: "MetalCompilerPlugin")
             ]
         ),
         .testTarget(

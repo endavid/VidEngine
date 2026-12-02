@@ -1,0 +1,11 @@
+{
+    "debug": {
+        "flags": [
+            "-gline-tables-only",
+            "-frecord-sources"
+        ]
+    },
+    "release": {
+        "flags": []
+    }
+}
