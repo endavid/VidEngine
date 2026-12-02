@@ -426,16 +426,7 @@ extension MTKTextureLoader {
 
 public class TextureLibrary {
     private var lib: [String: MTLTexture] = [:]
-    
-    private func getUrl(forResource resource: String, bundle: Bundle) -> URL? {
-        guard let index = resource.range(of: ".", options: .backwards)?.lowerBound else {
-            return nil
-        }
-        let name = resource.prefix(upTo: index)
-        let ext = resource.suffix(from: resource.index(after: index))
-        return bundle.url(forResource: String(name), withExtension: String(ext))
-    }
-    
+        
     public func getTexture(device: MTLDevice, resource: String, bundle: Bundle, options: TextureLoadOptions?, addToCache: Bool) async throws -> MTLTexture {
         if let t = lib[resource] {
             return t

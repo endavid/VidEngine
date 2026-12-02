@@ -23,6 +23,7 @@ public enum SphericalHarmonicsError: Error {
 public enum FileError: Error {
     case missing(String)
     case corrupt(String)
+    case empty(String)
 }
 
 public enum RenderError: Error {

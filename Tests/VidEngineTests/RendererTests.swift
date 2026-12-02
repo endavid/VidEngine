@@ -51,11 +51,12 @@ struct RendererTests {
             let sky = SkySphere(radius: 50, widthSegments: 20, heightSegments: 10)
             try await sky.setCubemapTexture(renderer: renderer, resource: "outdoor02b.jpg", bundle: Bundle.module, addToCache: false)
             sky.queue(renderer)
-            let cube = CubePrimitive(renderer: renderer, instanceCount: 1)
-            cube.lightingType = .unlitOpaque
-            cube.transform.position = [0, 0, -5]
-            cube.transform.rotation = Quaternion(AngleAxis(angle: 0.5, axis: normalize([1, 0, 1])))
-            cube.queue(renderer)
+            let url = try #require(Bundle.module.url(forResource: "houseSantorini", withExtension: "json"))
+            let json = try await #require(DataIO.loadJson(url: url))
+            let house = try #require(ModelPrimitive(json: json, bundle: Bundle.module))
+            house.lightingType = .unlitOpaque
+            house.transform.position = [0, -1, -6]
+            house.queue(renderer)
         default:
             break
         }

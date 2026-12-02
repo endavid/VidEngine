@@ -30,7 +30,9 @@ let package = Package(
             dependencies: ["VidEngine"],
             resources: [
                 .copy("Resources/dummy.json"),
-                .copy("Resources/outdoor02b.jpg")
+                .copy("Resources/outdoor02b.jpg"),
+                .copy("Resources/houseSantorini.json"),
+                .copy("Resources/houseSantorini.png")
             ]
         ),
     ]

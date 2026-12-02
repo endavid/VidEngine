@@ -22,3 +22,12 @@ public func logDebug(_ text: String) {
     NSLog(text)
     #endif
 }
+
+func getUrl(forResource resource: String, bundle: Bundle) -> URL? {
+    guard let index = resource.range(of: ".", options: .backwards)?.lowerBound else {
+        return nil
+    }
+    let name = resource.prefix(upTo: index)
+    let ext = resource.suffix(from: resource.index(after: index))
+    return bundle.url(forResource: String(name), withExtension: String(ext))
+}
